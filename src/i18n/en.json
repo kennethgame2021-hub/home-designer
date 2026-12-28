@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "Drag to orbit · scroll to zoom",
   "ui.custom.invalid": "Enter a name and sizes from 100 to 8000 mm.",
   "ui.custom.saved.toast": "Saved {value1}",
-  "ui.custom.deleted.toast": "Deleted {value1}"
+  "ui.custom.deleted.toast": "Deleted {value1}",
+  "ui.starter.plan.name": "My Home"
 }

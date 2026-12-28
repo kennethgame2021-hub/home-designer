@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "Döndürmek için sürükleyin · yakınlaştırmak için kaydırın",
   "ui.custom.invalid": "Bir ad ve 100 ile 8000 mm arasında ölçüler girin.",
   "ui.custom.saved.toast": "{value1} kaydedildi",
-  "ui.custom.deleted.toast": "{value1} silindi"
+  "ui.custom.deleted.toast": "{value1} silindi",
+  "ui.starter.plan.name": "Evim"
 }

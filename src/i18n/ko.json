@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "드래그로 회전 · 스크롤로 확대/축소",
   "ui.custom.invalid": "이름과 100~8000 mm 사이의 크기를 입력하세요.",
   "ui.custom.saved.toast": "{value1} 저장됨",
-  "ui.custom.deleted.toast": "{value1} 삭제됨"
+  "ui.custom.deleted.toast": "{value1} 삭제됨",
+  "ui.starter.plan.name": "우리 집"
 }

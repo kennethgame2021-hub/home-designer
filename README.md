@@ -25,11 +25,14 @@ iPad as an offline-friendly web app from GitHub Pages.
 - **Simplified static build** — the developer-only "Connect agents" button is hidden in
   production builds; there are no cloud, account or AI features.
 
-## Your private starter plan
+## Your Home starter plan
 
-The digitised plan of your own flat (`my-home.json`) is **kept outside this public repository**
-so that your home layout is not published. It is generated from the Centaline floor plan
-`design.png` in the parent folder:
+The digitised plan of your own flat is bundled at `src/data/my-home.json` and is the app's
+default project: a fresh browser opens it automatically, and browsers that already hold the
+old default plan get a one-time "My Home" plan added and selected. A copy is also kept at
+`..\my-home.json` in the parent folder. Note that this public repository therefore contains the
+digitised layout and the source `public/design.png` floor plan image. The plan is generated from
+the Centaline floor plan `design.png` in the parent folder:
 
 - Dimensions are taken from the printed millimetre chains on the drawing (overall
   `9250 × 7050 mm` interior footprint plus balcony, U.P. and A/C platform).
@@ -45,7 +48,10 @@ so that your home layout is not published. It is generated from the Centaline fl
 - Walls are modelled as they appear on the plan. Do not demolish or move structural walls; keep
   the plan as a record of the existing condition and furnish it instead.
 
-### Import it on any device
+### Import it again on any device
+
+The app already opens **My Home (我的單位)** on first visit. To restore a backup or add another
+copy:
 
 1. Open the app (local dev URL or your GitHub Pages URL).
 2. Open **File** (檔案) → **Import plan** (匯入圖則) and choose `my-home.json`
@@ -67,8 +73,8 @@ can be cleared by the system.
 5. On the iPad: open that URL in Safari → **Share → Add to Home Screen**. After the first load
    the service worker caches the app shell so it opens offline.
 
-Never commit `design.png` or `my-home.json` to a public repository. The workflow only deploys
-the application.
+The workflow only deploys the static application plus whatever is already in `public/` and
+`src/data/` (currently `public/design.png` and `src/data/my-home.json`).
 
 ## Local development
 

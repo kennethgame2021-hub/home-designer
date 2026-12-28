@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "ドラッグで回転 · スクロールでズーム",
   "ui.custom.invalid": "名前と 100〜8000 mm のサイズを入力してください。",
   "ui.custom.saved.toast": "{value1} を保存しました",
-  "ui.custom.deleted.toast": "{value1} を削除しました"
+  "ui.custom.deleted.toast": "{value1} を削除しました",
+  "ui.starter.plan.name": "マイホーム"
 }

@@ -4,6 +4,7 @@ import type { PlanEntry, PlanLibrary } from './planLibrary.ts';
 import { getEditorHost } from './editorHost.ts';
 import { t } from '../i18n/index.ts';
 import { levelProjects } from '../architecture/core/levels.ts';
+import starterHome from '../data/my-home.json' with { type: 'json' };
 import type { Project } from '../types/project.ts';
 
 type EditorHost = {
@@ -21,6 +22,8 @@ type PlanState = {
 };
 
 const ownerKey = 'floorcery:legacy-plan:v1';
+const starterTemplate = 'starter:my-home';
+const starterFlagKey = 'floorcery:starter-my-home:v1';
 
 export const planState: PlanState = reactive<PlanState>({
   enabled: false,
@@ -97,27 +100,60 @@ function select(id: string, project: Project): void {
   owner(id);
   refresh();
 }
+function isStarterProject(project: Project): boolean {
+  return (project as Project & { starter?: string }).starter === 'my-home';
+}
+function starterProject(): Project {
+  return JSON.parse(JSON.stringify(starterHome)) as Project;
+}
+function markStarterSeen(): void {
+  try {
+    localStorage.setItem(starterFlagKey, '1');
+  } catch {}
+}
+async function ensureStarterPlan(): Promise<void> {
+  try {
+    if (localStorage.getItem(starterFlagKey)) return;
+  } catch {
+    return;
+  }
+  if (!library.list().some((plan) => plan.template === starterTemplate)) {
+    const project = starterProject();
+    const plan = await library.create({
+      name: t('ui.starter.plan.name'),
+      project,
+      template: starterTemplate,
+      area: projectArea(project),
+    });
+    select(plan.id, project);
+  }
+  markStarterSeen();
+}
 async function boot(): Promise<string> {
   let id = library.current();
   if (!id) {
     const project = host.getProject();
+    const starter = isStarterProject(project);
     const plan = await library.create({
-      name: t(`ui.layout.name.${project.layoutType}`),
+      name: starter ? t('ui.starter.plan.name') : t(`ui.layout.name.${project.layoutType}`),
       project,
-      template: `layout:${project.layoutType}`,
+      template: starter ? starterTemplate : `layout:${project.layoutType}`,
       area: projectArea(project),
     });
     library.setCurrent(plan.id);
     owner(plan.id);
+    if (starter) markStarterSeen();
     return plan.id;
   }
   const holder = owner();
-  if (holder === id) return id;
-  if (holder && library.get(holder)) await library.save(holder, host.getProject());
-  const project = await library.load(id);
-  if (project) select(id, project);
-  else owner(id);
-  return id;
+  if (holder !== id) {
+    if (holder && library.get(holder)) await library.save(holder, host.getProject());
+    const project = await library.load(id);
+    if (project) select(id, project);
+    else owner(id);
+  }
+  await ensureStarterPlan();
+  return library.current() || id;
 }
 export async function startPlans(options: { library?: PlanLibrary } = {}): Promise<void> {
   if (planState.enabled) return;

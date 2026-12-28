@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "Ziehen zum Drehen · Scrollen zum Zoomen",
   "ui.custom.invalid": "Namen und Maße von 100 bis 8000 mm eingeben.",
   "ui.custom.saved.toast": "{value1} gespeichert",
-  "ui.custom.deleted.toast": "{value1} gelöscht"
+  "ui.custom.deleted.toast": "{value1} gelöscht",
+  "ui.starter.plan.name": "Mein Zuhause"
 }

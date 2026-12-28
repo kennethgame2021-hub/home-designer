@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "拖曳旋轉 · 滾輪縮放",
   "ui.custom.invalid": "請輸入名稱及 100 至 8000 mm 的尺寸。",
   "ui.custom.saved.toast": "已儲存 {value1}",
-  "ui.custom.deleted.toast": "已刪除 {value1}"
+  "ui.custom.deleted.toast": "已刪除 {value1}",
+  "ui.starter.plan.name": "我的單位"
 }

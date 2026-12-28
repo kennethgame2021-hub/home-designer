@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "اسحب للتدوير · مرّر للتكبير",
   "ui.custom.invalid": "أدخل اسمًا ومقاسات من 100 إلى 8000 مم.",
   "ui.custom.saved.toast": "تم حفظ {value1}",
-  "ui.custom.deleted.toast": "تم حذف {value1}"
+  "ui.custom.deleted.toast": "تم حذف {value1}",
+  "ui.starter.plan.name": "منزلي"
 }

@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "Glisser pour pivoter · molette pour zoomer",
   "ui.custom.invalid": "Saisissez un nom et des dimensions de 100 à 8000 mm.",
   "ui.custom.saved.toast": "{value1} enregistré",
-  "ui.custom.deleted.toast": "{value1} supprimé"
+  "ui.custom.deleted.toast": "{value1} supprimé",
+  "ui.starter.plan.name": "Mon logement"
 }

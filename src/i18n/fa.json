@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "برای چرخش بکشید · برای بزرگ‌نمایی اسکرول کنید",
   "ui.custom.invalid": "نام و اندازه‌های ۱۰۰ تا ۸۰۰۰ میلی‌متر را وارد کنید.",
   "ui.custom.saved.toast": "{value1} ذخیره شد",
-  "ui.custom.deleted.toast": "{value1} حذف شد"
+  "ui.custom.deleted.toast": "{value1} حذف شد",
+  "ui.starter.plan.name": "خانه من"
 }

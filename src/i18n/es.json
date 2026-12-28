@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "Arrastra para girar · rueda para ampliar",
   "ui.custom.invalid": "Introduce un nombre y medidas de 100 a 8000 mm.",
   "ui.custom.saved.toast": "Guardado: {value1}",
-  "ui.custom.deleted.toast": "Eliminado: {value1}"
+  "ui.custom.deleted.toast": "Eliminado: {value1}",
+  "ui.starter.plan.name": "Mi hogar"
 }

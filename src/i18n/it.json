@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "Trascina per ruotare · scorri per lo zoom",
   "ui.custom.invalid": "Inserisci un nome e misure da 100 a 8000 mm.",
   "ui.custom.saved.toast": "Salvato {value1}",
-  "ui.custom.deleted.toast": "Eliminato {value1}"
+  "ui.custom.deleted.toast": "Eliminato {value1}",
+  "ui.starter.plan.name": "Casa mia"
 }

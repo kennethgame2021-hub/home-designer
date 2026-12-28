@@ -1,0 +1,1083 @@
+{
+  "layoutType": "empty",
+  "furniture": [
+    {
+      "id": "entrance-door",
+      "type": "doorentry",
+      "name": "大門",
+      "cx": 8900,
+      "cy": 425,
+      "w": 900,
+      "d": 100,
+      "rot": 0,
+      "wallId": "entrance-north",
+      "color": "#bf926a"
+    },
+    {
+      "id": "mbr-door",
+      "type": "dooropen",
+      "name": "主人房門",
+      "cx": 3700,
+      "cy": 3375,
+      "w": 800,
+      "d": 75,
+      "rot": 270,
+      "wallId": "mbr-door-wall",
+      "color": "#bf926a"
+    },
+    {
+      "id": "mbath-door",
+      "type": "dooropen",
+      "name": "主人浴室門",
+      "cx": 2780,
+      "cy": 2887.5,
+      "w": 860,
+      "d": 75,
+      "rot": 0,
+      "wallId": "mbath-south",
+      "color": "#bf926a"
+    },
+    {
+      "id": "bath-door",
+      "type": "dooropen",
+      "name": "浴室門",
+      "cx": 5000,
+      "cy": 2887.5,
+      "w": 840,
+      "d": 75,
+      "rot": 0,
+      "wallId": "bath-south",
+      "color": "#bf926a"
+    },
+    {
+      "id": "br2-door",
+      "type": "dooropen",
+      "name": "睡房 2 門",
+      "cx": 4150,
+      "cy": 3862.5,
+      "w": 860,
+      "d": 75,
+      "rot": 0,
+      "wallId": "br2-north",
+      "color": "#bf926a"
+    },
+    {
+      "id": "br3-door",
+      "type": "dooropen",
+      "name": "睡房 3 門",
+      "cx": 6245,
+      "cy": 3862.5,
+      "w": 860,
+      "d": 75,
+      "rot": 0,
+      "wallId": "br3-north",
+      "color": "#bf926a"
+    },
+    {
+      "id": "up-door",
+      "type": "dooropen",
+      "name": "工作平台門",
+      "cx": 2080,
+      "cy": 6050,
+      "w": 680,
+      "d": 100,
+      "rot": 0,
+      "wallId": "south-bedrooms",
+      "color": "#bf926a"
+    },
+    {
+      "id": "balcony-slide",
+      "type": "doorslide",
+      "name": "露台趟門",
+      "cx": 7800,
+      "cy": 6225,
+      "w": 1700,
+      "d": 150,
+      "rot": 0,
+      "wallId": "living-balcony",
+      "color": "#bfd8e8"
+    },
+    {
+      "id": "mbr-window-a",
+      "type": "windowbuilt",
+      "name": "主人房窗 A",
+      "cx": 880,
+      "cy": 6050,
+      "w": 590,
+      "d": 100,
+      "rot": 0,
+      "wallId": "south-bedrooms",
+      "color": "#bae6fd",
+      "sillHeight": 500,
+      "windowHeight": 1500,
+      "sections": 2
+    },
+    {
+      "id": "mbr-window-b",
+      "type": "windowbuilt",
+      "name": "主人房窗 B",
+      "cx": 1522,
+      "cy": 6050,
+      "w": 410,
+      "d": 100,
+      "rot": 0,
+      "wallId": "south-bedrooms",
+      "color": "#bae6fd",
+      "sillHeight": 500,
+      "windowHeight": 1500,
+      "sections": 1
+    },
+    {
+      "id": "br2-window",
+      "type": "windowbuilt",
+      "name": "睡房 2 窗",
+      "cx": 3737,
+      "cy": 6050,
+      "w": 1690,
+      "d": 100,
+      "rot": 0,
+      "wallId": "south-bedrooms",
+      "color": "#bae6fd",
+      "sillHeight": 500,
+      "windowHeight": 1500,
+      "sections": 3
+    },
+    {
+      "id": "br3-window",
+      "type": "windowbuilt",
+      "name": "睡房 3 窗",
+      "cx": 5300,
+      "cy": 6050,
+      "w": 1175,
+      "d": 100,
+      "rot": 0,
+      "wallId": "south-bedrooms",
+      "color": "#bae6fd",
+      "sillHeight": 500,
+      "windowHeight": 1500,
+      "sections": 2
+    },
+    {
+      "id": "living-window",
+      "type": "windowbuilt",
+      "name": "客飯廳窗",
+      "cx": 9130,
+      "cy": 6050,
+      "w": 640,
+      "d": 100,
+      "rot": 0,
+      "wallId": "living-right-south",
+      "color": "#bae6fd",
+      "sillHeight": 500,
+      "windowHeight": 1500,
+      "sections": 2
+    },
+    {
+      "id": "mbath-window-west",
+      "type": "windowbuilt",
+      "name": "主人浴室窗 (西)",
+      "cx": 2200,
+      "cy": 2325,
+      "w": 750,
+      "d": 200,
+      "rot": 90,
+      "wallId": "mbath-west",
+      "color": "#bae6fd",
+      "sillHeight": 1200,
+      "windowHeight": 700,
+      "sections": 1
+    },
+    {
+      "id": "mbath-window-north",
+      "type": "windowbuilt",
+      "name": "主人浴室窗 (北)",
+      "cx": 4000,
+      "cy": 1200,
+      "w": 750,
+      "d": 150,
+      "rot": 0,
+      "wallId": "mbath-north",
+      "color": "#bae6fd",
+      "sillHeight": 1200,
+      "windowHeight": 700,
+      "sections": 2
+    }
+  ],
+  "rooms": {
+    "mbr": {
+      "name": "主人房 MBR",
+      "mat": "oakwhite",
+      "use": "bedroom"
+    },
+    "br2": {
+      "name": "睡房 2 (BR2)",
+      "mat": "oakwhite",
+      "use": "bedroom"
+    },
+    "br3": {
+      "name": "睡房 3 (BR3)",
+      "mat": "oakwhite",
+      "use": "bedroom"
+    },
+    "living": {
+      "name": "客飯廳 LIV. & DIN.",
+      "mat": "oakhoney",
+      "use": "living"
+    },
+    "open-kitchen": {
+      "name": "開放式廚房 OPEN KIT.",
+      "mat": "tile800",
+      "use": "kitchen"
+    },
+    "hallway": {
+      "name": "走廊",
+      "mat": "oakhoney",
+      "use": "hallway"
+    },
+    "bath": {
+      "name": "浴室 BATH.",
+      "mat": "antislip",
+      "use": "bathroom"
+    },
+    "mbath": {
+      "name": "主人浴室 M.BATH",
+      "mat": "antislip",
+      "use": "bathroom"
+    },
+    "balcony": {
+      "name": "露台 BAL.",
+      "mat": "phdeck",
+      "use": "balcony"
+    },
+    "utility-platform": {
+      "name": "工作平台 U.P.",
+      "mat": "concrete",
+      "use": "other",
+      "counted": false
+    },
+    "ac-platform": {
+      "name": "冷氣平台 A/C PLATFORM",
+      "mat": "concrete",
+      "use": "other",
+      "counted": false
+    }
+  },
+  "demolished": [],
+  "measures": [],
+  "archVersion": 1,
+  "site": {
+    "latitude": 22.3193,
+    "longitude": 114.1694,
+    "timeZone": "Asia/Hong_Kong",
+    "north": 45,
+    "label": "香港"
+  },
+  "architecture": {
+    "version": 1,
+    "ceilingHeight": 2800,
+    "walls": [
+      [6025, 0, 8400, 250, "e"],
+      [8400, 375, 9625, 475, "e"],
+      [9500, 425, 9750, 6100, "e"],
+      [8717.5, 6000, 9625, 6100, "e"],
+      [8655, 6000, 8780, 6300, "b"],
+      [6762.5, 6150, 8717.5, 6300, "e"],
+      [125, 6000, 6762.5, 6100, "e"],
+      [125, 5700, 575, 6100, "b"],
+      [0, 2800, 250, 6100, "e"],
+      [125, 2675, 2300, 2925, "e"],
+      [6100, 125, 6200, 2875, "n"],
+      [8300, 250, 8400, 850, "n"],
+      [4375, 500, 6150, 700, "e"],
+      [2200, 1125, 4487.5, 1275, "e"],
+      [2100, 1200, 2300, 2887.5, "e"],
+      [4450, 1200, 4525, 2887.5, "n"],
+      [2200, 2850, 4487.5, 2925, "n"],
+      [4487.5, 2850, 6150, 2925, "n"],
+      [6150, 2825, 6800, 2925, "n"],
+      [3662.5, 2925, 3737.5, 3825, "n"],
+      [2512.5, 3825, 4637.5, 3900, "n"],
+      [4637.5, 3825, 6762.5, 3900, "n"],
+      [2475, 3862.5, 2550, 6050, "n"],
+      [4600, 3862.5, 4675, 6050, "n"],
+      [6725, 3862.5, 6800, 6225, "n"],
+      [5925, 6010, 6788, 6480, "b"],
+      [1837.5, 375, 1912.5, 1125, "railing"],
+      [1875, 337.5, 3625, 412.5, "railing"],
+      [1162.5, 6300, 1237.5, 7300, "railing"],
+      [1200, 7262.5, 2690, 7337.5, "railing"],
+      [2652.5, 6300, 2727.5, 7300, "railing"],
+      [6762.5, 6300, 6837.5, 7300, "railing"],
+      [6800, 7262.5, 8780, 7337.5, "railing"],
+      [8742.5, 6300, 8817.5, 7300, "railing"]
+    ],
+    "wallSegments": [
+      {
+        "id": "north-kitchen",
+        "start": {
+          "x": 6025,
+          "y": 125
+        },
+        "end": {
+          "x": 8400,
+          "y": 125
+        },
+        "thickness": 250,
+        "height": 2800,
+        "type": "exterior",
+        "loadBearing": true,
+        "materialId": null,
+        "legacyKind": "e",
+        "legacyRect": [6025, 0, 8400, 250, "e"]
+      },
+      {
+        "id": "entrance-north",
+        "start": {
+          "x": 8400,
+          "y": 425
+        },
+        "end": {
+          "x": 9625,
+          "y": 425
+        },
+        "thickness": 100,
+        "height": 2800,
+        "type": "exterior",
+        "loadBearing": true,
+        "materialId": null,
+        "legacyKind": "e",
+        "legacyRect": [8400, 375, 9625, 475, "e"]
+      },
+      {
+        "id": "east",
+        "start": {
+          "x": 9625,
+          "y": 425
+        },
+        "end": {
+          "x": 9625,
+          "y": 6100
+        },
+        "thickness": 250,
+        "height": 2800,
+        "type": "exterior",
+        "loadBearing": true,
+        "materialId": null,
+        "legacyKind": "e",
+        "legacyRect": [9500, 425, 9750, 6100, "e"]
+      },
+      {
+        "id": "living-right-south",
+        "start": {
+          "x": 8717.5,
+          "y": 6050
+        },
+        "end": {
+          "x": 9625,
+          "y": 6050
+        },
+        "thickness": 100,
+        "height": 2800,
+        "type": "exterior",
+        "loadBearing": true,
+        "materialId": null,
+        "legacyKind": "e",
+        "legacyRect": [8717.5, 6000, 9625, 6100, "e"]
+      },
+      {
+        "id": "balcony-pier",
+        "start": {
+          "x": 8717.5,
+          "y": 6000
+        },
+        "end": {
+          "x": 8717.5,
+          "y": 6300
+        },
+        "thickness": 125,
+        "height": 2800,
+        "type": "structural",
+        "loadBearing": true,
+        "materialId": null,
+        "legacyKind": "b",
+        "legacyRect": [8655, 6000, 8780, 6300, "b"]
+      },
+      {
+        "id": "living-balcony",
+        "start": {
+          "x": 6762.5,
+          "y": 6225
+        },
+        "end": {
+          "x": 8717.5,
+          "y": 6225
+        },
+        "thickness": 150,
+        "height": 2800,
+        "type": "exterior",
+        "loadBearing": true,
+        "materialId": null,
+        "legacyKind": "e",
+        "legacyRect": [6762.5, 6150, 8717.5, 6300, "e"]
+      },
+      {
+        "id": "south-bedrooms",
+        "start": {
+          "x": 125,
+          "y": 6050
+        },
+        "end": {
+          "x": 6762.5,
+          "y": 6050
+        },
+        "thickness": 100,
+        "height": 2800,
+        "type": "exterior",
+        "loadBearing": true,
+        "materialId": null,
+        "legacyKind": "e",
+        "legacyRect": [125, 6000, 6762.5, 6100, "e"]
+      },
+      {
+        "id": "south-west-pier",
+        "start": {
+          "x": 125,
+          "y": 5900
+        },
+        "end": {
+          "x": 575,
+          "y": 5900
+        },
+        "thickness": 400,
+        "height": 2800,
+        "type": "structural",
+        "loadBearing": true,
+        "materialId": null,
+        "legacyKind": "b",
+        "legacyRect": [125, 5700, 575, 6100, "b"]
+      },
+      {
+        "id": "west",
+        "start": {
+          "x": 125,
+          "y": 2800
+        },
+        "end": {
+          "x": 125,
+          "y": 6100
+        },
+        "thickness": 250,
+        "height": 2800,
+        "type": "exterior",
+        "loadBearing": true,
+        "materialId": null,
+        "legacyKind": "e",
+        "legacyRect": [0, 2800, 250, 6100, "e"]
+      },
+      {
+        "id": "mbr-north",
+        "start": {
+          "x": 125,
+          "y": 2800
+        },
+        "end": {
+          "x": 2300,
+          "y": 2800
+        },
+        "thickness": 250,
+        "height": 2800,
+        "type": "exterior",
+        "loadBearing": true,
+        "materialId": null,
+        "legacyKind": "e",
+        "legacyRect": [125, 2675, 2300, 2925, "e"]
+      },
+      {
+        "id": "bath-kitchen",
+        "start": {
+          "x": 6150,
+          "y": 125
+        },
+        "end": {
+          "x": 6150,
+          "y": 2875
+        },
+        "thickness": 100,
+        "height": 2800,
+        "type": "partition",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "n",
+        "legacyRect": [6100, 125, 6200, 2875, "n"]
+      },
+      {
+        "id": "kitchen-east-stub",
+        "start": {
+          "x": 8350,
+          "y": 250
+        },
+        "end": {
+          "x": 8350,
+          "y": 850
+        },
+        "thickness": 100,
+        "height": 2800,
+        "type": "partition",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "n",
+        "legacyRect": [8300, 250, 8400, 850, "n"]
+      },
+      {
+        "id": "bath-north",
+        "start": {
+          "x": 4375,
+          "y": 600
+        },
+        "end": {
+          "x": 6150,
+          "y": 600
+        },
+        "thickness": 200,
+        "height": 2800,
+        "type": "exterior",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "e",
+        "legacyRect": [4375, 500, 6150, 700, "e"]
+      },
+      {
+        "id": "mbath-north",
+        "start": {
+          "x": 2200,
+          "y": 1200
+        },
+        "end": {
+          "x": 4487.5,
+          "y": 1200
+        },
+        "thickness": 150,
+        "height": 2800,
+        "type": "exterior",
+        "loadBearing": true,
+        "materialId": null,
+        "legacyKind": "e",
+        "legacyRect": [2200, 1125, 4487.5, 1275, "e"]
+      },
+      {
+        "id": "mbath-west",
+        "start": {
+          "x": 2200,
+          "y": 1200
+        },
+        "end": {
+          "x": 2200,
+          "y": 2887.5
+        },
+        "thickness": 200,
+        "height": 2800,
+        "type": "exterior",
+        "loadBearing": true,
+        "materialId": null,
+        "legacyKind": "e",
+        "legacyRect": [2100, 1200, 2300, 2887.5, "e"]
+      },
+      {
+        "id": "mbath-bath",
+        "start": {
+          "x": 4487.5,
+          "y": 1200
+        },
+        "end": {
+          "x": 4487.5,
+          "y": 2887.5
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "partition",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "n",
+        "legacyRect": [4450, 1200, 4525, 2887.5, "n"]
+      },
+      {
+        "id": "mbath-south",
+        "start": {
+          "x": 2200,
+          "y": 2887.5
+        },
+        "end": {
+          "x": 4487.5,
+          "y": 2887.5
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "partition",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "n",
+        "legacyRect": [2200, 2850, 4487.5, 2925, "n"]
+      },
+      {
+        "id": "bath-south",
+        "start": {
+          "x": 4487.5,
+          "y": 2887.5
+        },
+        "end": {
+          "x": 6150,
+          "y": 2887.5
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "partition",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "n",
+        "legacyRect": [4487.5, 2850, 6150, 2925, "n"]
+      },
+      {
+        "id": "kitchen-south",
+        "start": {
+          "x": 6150,
+          "y": 2875
+        },
+        "end": {
+          "x": 6800,
+          "y": 2875
+        },
+        "thickness": 100,
+        "height": 2800,
+        "type": "partition",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "n",
+        "legacyRect": [6150, 2825, 6800, 2925, "n"]
+      },
+      {
+        "id": "mbr-door-wall",
+        "start": {
+          "x": 3700,
+          "y": 2925
+        },
+        "end": {
+          "x": 3700,
+          "y": 3825
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "partition",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "n",
+        "legacyRect": [3662.5, 2925, 3737.5, 3825, "n"]
+      },
+      {
+        "id": "br2-north",
+        "start": {
+          "x": 2512.5,
+          "y": 3862.5
+        },
+        "end": {
+          "x": 4637.5,
+          "y": 3862.5
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "partition",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "n",
+        "legacyRect": [2512.5, 3825, 4637.5, 3900, "n"]
+      },
+      {
+        "id": "br3-north",
+        "start": {
+          "x": 4637.5,
+          "y": 3862.5
+        },
+        "end": {
+          "x": 6762.5,
+          "y": 3862.5
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "partition",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "n",
+        "legacyRect": [4637.5, 3825, 6762.5, 3900, "n"]
+      },
+      {
+        "id": "mbr-br2",
+        "start": {
+          "x": 2512.5,
+          "y": 3862.5
+        },
+        "end": {
+          "x": 2512.5,
+          "y": 6050
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "partition",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "n",
+        "legacyRect": [2475, 3862.5, 2550, 6050, "n"]
+      },
+      {
+        "id": "br2-br3",
+        "start": {
+          "x": 4637.5,
+          "y": 3862.5
+        },
+        "end": {
+          "x": 4637.5,
+          "y": 6050
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "partition",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "n",
+        "legacyRect": [4600, 3862.5, 4675, 6050, "n"]
+      },
+      {
+        "id": "br3-living",
+        "start": {
+          "x": 6762.5,
+          "y": 3862.5
+        },
+        "end": {
+          "x": 6762.5,
+          "y": 6225
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "partition",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "n",
+        "legacyRect": [6725, 3862.5, 6800, 6225, "n"]
+      },
+      {
+        "id": "structural-block",
+        "start": {
+          "x": 5925,
+          "y": 6245
+        },
+        "end": {
+          "x": 6788,
+          "y": 6245
+        },
+        "thickness": 470,
+        "height": 2800,
+        "type": "structural",
+        "loadBearing": true,
+        "materialId": null,
+        "legacyKind": "b",
+        "legacyRect": [5925, 6010, 6788, 6480, "b"]
+      },
+      {
+        "id": "ac-rail-west",
+        "start": {
+          "x": 1875,
+          "y": 375
+        },
+        "end": {
+          "x": 1875,
+          "y": 1125
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "railing",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "railing",
+        "legacyRect": [1837.5, 375, 1912.5, 1125, "railing"]
+      },
+      {
+        "id": "ac-rail-north",
+        "start": {
+          "x": 1875,
+          "y": 375
+        },
+        "end": {
+          "x": 3625,
+          "y": 375
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "railing",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "railing",
+        "legacyRect": [1875, 337.5, 3625, 412.5, "railing"]
+      },
+      {
+        "id": "up-rail-west",
+        "start": {
+          "x": 1200,
+          "y": 6300
+        },
+        "end": {
+          "x": 1200,
+          "y": 7300
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "railing",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "railing",
+        "legacyRect": [1162.5, 6300, 1237.5, 7300, "railing"]
+      },
+      {
+        "id": "up-rail-south",
+        "start": {
+          "x": 1200,
+          "y": 7300
+        },
+        "end": {
+          "x": 2690,
+          "y": 7300
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "railing",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "railing",
+        "legacyRect": [1200, 7262.5, 2690, 7337.5, "railing"]
+      },
+      {
+        "id": "up-rail-east",
+        "start": {
+          "x": 2690,
+          "y": 6300
+        },
+        "end": {
+          "x": 2690,
+          "y": 7300
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "railing",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "railing",
+        "legacyRect": [2652.5, 6300, 2727.5, 7300, "railing"]
+      },
+      {
+        "id": "bal-rail-west",
+        "start": {
+          "x": 6800,
+          "y": 6300
+        },
+        "end": {
+          "x": 6800,
+          "y": 7300
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "railing",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "railing",
+        "legacyRect": [6762.5, 6300, 6837.5, 7300, "railing"]
+      },
+      {
+        "id": "bal-rail-south",
+        "start": {
+          "x": 6800,
+          "y": 7300
+        },
+        "end": {
+          "x": 8780,
+          "y": 7300
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "railing",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "railing",
+        "legacyRect": [6800, 7262.5, 8780, 7337.5, "railing"]
+      },
+      {
+        "id": "bal-rail-east",
+        "start": {
+          "x": 8780,
+          "y": 6300
+        },
+        "end": {
+          "x": 8780,
+          "y": 7300
+        },
+        "thickness": 75,
+        "height": 2800,
+        "type": "railing",
+        "loadBearing": false,
+        "materialId": null,
+        "legacyKind": "railing",
+        "legacyRect": [8742.5, 6300, 8817.5, 7300, "railing"]
+      }
+    ],
+    "angledWalls": [],
+    "wallSchemaVersion": 1,
+    "windows": [],
+    "doors": [],
+    "slides": [],
+    "rooms": [
+      {
+        "id": "mbr",
+        "name": "主人房 MBR",
+        "poly": [
+          [250, 2925],
+          [3662.5, 2925],
+          [3662.5, 3825],
+          [2475, 3825],
+          [2475, 6000],
+          [250, 6000]
+        ],
+        "mat": "oakwhite",
+        "use": "bedroom"
+      },
+      {
+        "id": "br2",
+        "name": "睡房 2 (BR2)",
+        "poly": [
+          [2550, 3900],
+          [4600, 3900],
+          [4600, 6000],
+          [2550, 6000]
+        ],
+        "mat": "oakwhite",
+        "use": "bedroom"
+      },
+      {
+        "id": "br3",
+        "name": "睡房 3 (BR3)",
+        "poly": [
+          [4675, 3900],
+          [6725, 3900],
+          [6725, 6000],
+          [4675, 6000]
+        ],
+        "mat": "oakwhite",
+        "use": "bedroom"
+      },
+      {
+        "id": "living",
+        "name": "客飯廳 LIV. & DIN.",
+        "poly": [
+          [8400, 475],
+          [9500, 475],
+          [9500, 6000],
+          [8780, 6000],
+          [8780, 6150],
+          [6800, 6150],
+          [6800, 2925],
+          [8400, 2925]
+        ],
+        "mat": "oakhoney",
+        "use": "living"
+      },
+      {
+        "id": "open-kitchen",
+        "name": "開放式廚房 OPEN KIT.",
+        "poly": [
+          [6200, 250],
+          [8300, 250],
+          [8300, 850],
+          [8400, 850],
+          [8400, 2925],
+          [6800, 2925],
+          [6800, 2825],
+          [6200, 2825]
+        ],
+        "mat": "tile800",
+        "use": "kitchen"
+      },
+      {
+        "id": "hallway",
+        "name": "走廊",
+        "poly": [
+          [3737.5, 2925],
+          [6800, 2925],
+          [6800, 3825],
+          [3737.5, 3825]
+        ],
+        "mat": "oakhoney",
+        "use": "hallway"
+      },
+      {
+        "id": "bath",
+        "name": "浴室 BATH.",
+        "poly": [
+          [4375, 700],
+          [6100, 700],
+          [6100, 2850],
+          [4525, 2850],
+          [4525, 1125],
+          [4375, 1125]
+        ],
+        "mat": "antislip",
+        "use": "bathroom"
+      },
+      {
+        "id": "mbath",
+        "name": "主人浴室 M.BATH",
+        "poly": [
+          [2300, 1275],
+          [4450, 1275],
+          [4450, 2850],
+          [2300, 2850]
+        ],
+        "mat": "antislip",
+        "use": "bathroom"
+      },
+      {
+        "id": "balcony",
+        "name": "露台 BAL.",
+        "poly": [
+          [6800, 6300],
+          [8780, 6300],
+          [8780, 7300],
+          [6800, 7300]
+        ],
+        "mat": "phdeck",
+        "use": "balcony"
+      },
+      {
+        "id": "utility-platform",
+        "name": "工作平台 U.P.",
+        "poly": [
+          [1200, 6300],
+          [2690, 6300],
+          [2690, 7300],
+          [1200, 7300]
+        ],
+        "mat": "concrete",
+        "use": "other",
+        "counted": false
+      },
+      {
+        "id": "ac-platform",
+        "name": "冷氣平台 A/C PLATFORM",
+        "poly": [
+          [1875, 375],
+          [3625, 375],
+          [3625, 1125],
+          [1875, 1125]
+        ],
+        "mat": "concrete",
+        "use": "other",
+        "counted": false
+      }
+    ]
+  },
+  "starter": "my-home"
+}

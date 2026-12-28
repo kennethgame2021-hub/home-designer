@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "Потягніть для обертання · прокрутіть для масштабу",
   "ui.custom.invalid": "Вкажіть назву та розміри від 100 до 8000 мм.",
   "ui.custom.saved.toast": "Збережено: {value1}",
-  "ui.custom.deleted.toast": "Видалено: {value1}"
+  "ui.custom.deleted.toast": "Видалено: {value1}",
+  "ui.starter.plan.name": "Мій дім"
 }

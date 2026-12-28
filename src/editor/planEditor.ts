@@ -38,6 +38,7 @@ import type {
 } from '../types/project.ts';
 import { h, render, watch } from 'vue';
 import AppIcon from '../components/AppIcon.vue';
+import starterHome from '../data/my-home.json' with { type: 'json' };
 import { indexLibraryItem, searchLibrary } from '../services/librarySearch.ts';
 import { brandLogoMarkup, brandLogos } from '../data/brandLogos.ts';
 import { expandedFloorPatterns } from '../materials/floorPatterns.ts';
@@ -444,7 +445,10 @@ function makeState(type: string = '3'): LiveProject {
 }
 
 function defaultState(): LiveProject {
-  return makeState('3');
+  const starter = fixState(JSON.parse(JSON.stringify(starterHome)) as Project);
+  if (!restoreArchitecture(starter.architecture)) return makeState('3');
+  setPlanBounds(starter.layoutType);
+  return starter;
 }
 
 const STORE = 'huxing-design-v1';

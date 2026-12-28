@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "ลากเพื่อหมุน · เลื่อนเพื่อซูม",
   "ui.custom.invalid": "กรอกชื่อและขนาด 100 ถึง 8000 มม.",
   "ui.custom.saved.toast": "บันทึก {value1} แล้ว",
-  "ui.custom.deleted.toast": "ลบ {value1} แล้ว"
+  "ui.custom.deleted.toast": "ลบ {value1} แล้ว",
+  "ui.starter.plan.name": "บ้านของฉัน"
 }

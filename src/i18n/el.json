@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "Σύρετε για περιστροφή · κύλιση για ζουμ",
   "ui.custom.invalid": "Εισαγάγετε όνομα και διαστάσεις από 100 έως 8000 mm.",
   "ui.custom.saved.toast": "Αποθηκεύτηκε: {value1}",
-  "ui.custom.deleted.toast": "Διαγράφηκε: {value1}"
+  "ui.custom.deleted.toast": "Διαγράφηκε: {value1}",
+  "ui.starter.plan.name": "Το σπίτι μου"
 }

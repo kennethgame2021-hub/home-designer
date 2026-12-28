@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "Przeciągnij, aby obrócić · przewiń, aby powiększyć",
   "ui.custom.invalid": "Podaj nazwę i wymiary od 100 do 8000 mm.",
   "ui.custom.saved.toast": "Zapisano {value1}",
-  "ui.custom.deleted.toast": "Usunięto {value1}"
+  "ui.custom.deleted.toast": "Usunięto {value1}",
+  "ui.starter.plan.name": "Mój dom"
 }

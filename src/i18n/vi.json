@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "Kéo để xoay · cuộn để thu phóng",
   "ui.custom.invalid": "Nhập tên và kích thước từ 100 đến 8000 mm.",
   "ui.custom.saved.toast": "Đã lưu {value1}",
-  "ui.custom.deleted.toast": "Đã xóa {value1}"
+  "ui.custom.deleted.toast": "Đã xóa {value1}",
+  "ui.starter.plan.name": "Nhà của tôi"
 }

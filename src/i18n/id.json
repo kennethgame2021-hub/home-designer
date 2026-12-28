@@ -2102,5 +2102,6 @@
   "ui.custom.preview.hint": "Seret untuk memutar · gulir untuk zoom",
   "ui.custom.invalid": "Masukkan nama dan ukuran 100 hingga 8000 mm.",
   "ui.custom.saved.toast": "{value1} disimpan",
-  "ui.custom.deleted.toast": "{value1} dihapus"
+  "ui.custom.deleted.toast": "{value1} dihapus",
+  "ui.starter.plan.name": "Rumah Saya"
 }
