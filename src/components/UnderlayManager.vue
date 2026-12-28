@@ -248,6 +248,23 @@
               {{ tr(scaleReady ? 'ui.editor.calibrated' : 'ui.editor.not.calibrated') }}
             </span>
           </div>
+          <div class="grid gap-1.5 rounded-xl border border-line bg-sheet px-3 py-2">
+            <label class="flex flex-wrap items-center gap-2 text-xs text-graphite">
+              <span class="font-medium">{{ tr('ui.trace.mode') }}</span>
+              <select
+                v-model="traceMode"
+                :class="[inputClass, 'min-w-0 flex-1']"
+                :disabled="busy"
+                @change="saveTraceMode"
+              >
+                <option value="centaline">{{ tr('ui.trace.mode.centaline') }}</option>
+                <option value="contrast">{{ tr('ui.trace.mode.contrast') }}</option>
+              </select>
+            </label>
+            <p class="text-[11px] leading-relaxed text-mute">
+              {{ tr('ui.trace.mode.hint') }}
+            </p>
+          </div>
           <form
             v-if="points.length === 2"
             class="flex flex-wrap items-center gap-2"
@@ -368,7 +385,7 @@ import {
   underlay,
   underlayScope,
 } from '../services/underlayState.ts';
-import type { DetectedWall } from '../services/autoTraceEngine.ts';
+import type { DetectedWall, WallTraceMode } from '../services/autoTraceEngine.ts';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import type { Point, Project } from '../types/project.ts';
 
@@ -404,6 +421,20 @@ const selected = ref(new Set<number>());
 const pdfDocument = shallowRef<PDFDocumentProxy | null>(null);
 const pdfPage = ref(1);
 const pdfPages = ref(0);
+const traceModeKey = 'floorplan:trace-mode';
+function readTraceMode(): WallTraceMode {
+  try {
+    return localStorage.getItem(traceModeKey) === 'contrast' ? 'contrast' : 'centaline';
+  } catch {
+    return 'centaline';
+  }
+}
+const traceMode = ref<WallTraceMode>(readTraceMode());
+function saveTraceMode(): void {
+  try {
+    localStorage.setItem(traceModeKey, traceMode.value);
+  } catch {}
+}
 
 const lineAttributes = ({ start, end }: Pick<DetectedWall, 'start' | 'end'>) => ({
   x1: start.x,
@@ -604,7 +635,12 @@ async function detect(): Promise<void> {
     const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
     const existing = projectWalls(project);
     const samePoint = (a: Point, b: Point): boolean => a.x === b.x && a.y === b.y;
-    const walls = convertDetectedWalls(detectWallLines(pixels), source, canvas.width, canvas.height)
+    const walls = convertDetectedWalls(
+      detectWallLines(pixels, { mode: traceMode.value }),
+      source,
+      canvas.width,
+      canvas.height,
+    )
       .filter(
         ({ start, end }) =>
           !existing.some(

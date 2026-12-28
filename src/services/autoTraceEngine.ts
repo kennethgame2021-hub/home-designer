@@ -11,7 +11,13 @@ export type TraceLine = {
   angle: number;
 };
 export type TraceResult = TraceLine[];
-export type WallTraceOptions = { minLength?: number; threshold?: number; mergeDistance?: number };
+export type WallTraceMode = 'contrast' | 'centaline';
+export type WallTraceOptions = {
+  minLength?: number;
+  threshold?: number;
+  mergeDistance?: number;
+  mode?: WallTraceMode;
+};
 export type DetectedWall = {
   start: Point;
   end: Point;
@@ -27,14 +33,22 @@ export function detectWallLines(image: Raster, options: WallTraceOptions = {}): 
   if (!data || w < 8 || h < 8) throw new Error('Invalid underlay dimensions');
   const minLength = Math.max(24, Number(options.minLength) || Math.round(Math.min(w, h) * 0.12));
   const threshold = Number(options.threshold) || 140;
+  const centaline = options.mode === 'centaline';
   const stride = Math.max(1, Math.floor(Math.max(w, h) / 850));
   const dark = new Uint8Array(w * h);
   const pixels: { x: number; y: number }[] = [];
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4,
-        lum = (data[i] * 299 + data[i + 1] * 587 + data[i + 2] * 114) / 1000;
-      if (data[i + 3] > 100 && lum < threshold) {
+        r = data[i],
+        g = data[i + 1],
+        b = data[i + 2],
+        lum = (r * 299 + g * 587 + b * 114) / 1000,
+        spread = Math.max(r, g, b) - Math.min(r, g, b);
+      const wall = centaline
+        ? data[i + 3] > 100 && spread <= 30 && lum >= 70 && lum <= 172
+        : data[i + 3] > 100 && lum < threshold;
+      if (wall) {
         dark[y * w + x] = 1;
         if (x % stride === 0 && y % stride === 0) pixels.push({ x, y });
       }
@@ -133,7 +147,60 @@ export function detectWallLines(image: Raster, options: WallTraceOptions = {}): 
     if (!duplicate) kept.push(line);
     if (kept.length >= 150) break;
   }
-  return kept;
+  return centaline ? mergePairedWalls(kept) : kept;
+}
+
+function mergePairedWalls(lines: TraceLine[]): TraceLine[] {
+  const used = new Array<boolean>(lines.length).fill(false);
+  const merged: TraceLine[] = [];
+  const ordered = [...lines].sort((a, b) => b.length - a.length);
+  for (const line of ordered) {
+    if (used[ordered.indexOf(line)]) continue;
+    used[ordered.indexOf(line)] = true;
+    const rad = (line.angle * Math.PI) / 180;
+    const tx = Math.cos(rad),
+      ty = Math.sin(rad),
+      nx = -ty,
+      ny = tx;
+    let total = line.length,
+      offset = (line.x1 * nx + line.y1 * ny) * line.length,
+      lo = Math.min(tx * line.x1 + ty * line.y1, tx * line.x2 + ty * line.y2),
+      hi = Math.max(tx * line.x1 + ty * line.y1, tx * line.x2 + ty * line.y2),
+      angle = line.angle;
+    for (let index = 0; index < ordered.length; index++) {
+      const other = ordered[index];
+      if (used[index]) continue;
+      const delta = Math.abs((((other.angle - line.angle) % 180) + 180) % 180);
+      if (Math.min(delta, 180 - delta) > 1.5) continue;
+      const otherOffset = other.x1 * nx + other.y1 * ny;
+      if (Math.abs(otherOffset - offset / total) > 24) continue;
+      const olo = Math.min(tx * other.x1 + ty * other.y1, tx * other.x2 + ty * other.y2),
+        ohi = Math.max(tx * other.x1 + ty * other.y1, tx * other.x2 + ty * other.y2);
+      const overlap = Math.min(hi, ohi) - Math.max(lo, olo);
+      if (overlap < Math.min(line.length, other.length) * 0.35) continue;
+      used[index] = true;
+      offset += otherOffset * other.length;
+      total += other.length;
+      lo = Math.min(lo, olo);
+      hi = Math.max(hi, ohi);
+      if (other.length > line.length) angle = other.angle;
+    }
+    const distance = offset / total;
+    const r = (angle * Math.PI) / 180,
+      ux = Math.cos(r),
+      uy = Math.sin(r),
+      vx = -uy,
+      vy = ux;
+    merged.push({
+      x1: vx * distance + ux * lo,
+      y1: vy * distance + uy * lo,
+      x2: vx * distance + ux * hi,
+      y2: vy * distance + uy * hi,
+      length: hi - lo,
+      angle,
+    });
+  }
+  return merged.sort((a, b) => b.length - a.length);
 }
 
 export function convertDetectedWalls(

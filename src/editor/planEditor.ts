@@ -6682,6 +6682,14 @@ function renderLibraryGroups(): void {
   syncLibraryExclusivity();
   librarySearchResult();
 }
+window.addEventListener('floorplan:custom-furniture-changed', () => buildLib());
+window.addEventListener('floorplan:place-custom-furniture', (event) => {
+  const id = (event as CustomEvent<{ id?: string }>).detail?.id;
+  const item = id
+    ? LIB.flatMap((category) => category.items).find((entry) => entry[5]?.id === id)
+    : undefined;
+  if (item) placeLibraryItem(item);
+});
 window.addEventListener('floorplan:library-search', (event) => {
   const detail = (event as CustomEvent).detail || {},
     query = String(detail.query || '')

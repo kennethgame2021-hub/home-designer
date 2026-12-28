@@ -1,145 +1,98 @@
-# Floorcery
+# Floorcery Home Designer (個人家居設計版)
 
-Open-source floor planner, 3D home planner and renovation planner that runs in your browser.
+A personal web app for planning a home in 2D and 3D, built as a fork of the open-source
+[Floorcery](https://github.com/kafk3d/floorcery) editor (MIT). It runs entirely in the browser,
+stores everything on the device, needs no backend or AI service, and can be installed on an
+iPad as an offline-friendly web app from GitHub Pages.
 
-[![CI](https://github.com/kafk3d/floorcery/actions/workflows/ci.yml/badge.svg)](https://github.com/kafk3d/floorcery/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![MCP](https://img.shields.io/badge/MCP-local%20%2B%20hosted-orange.svg)](docs/MCP.md)
+## What this fork adds
 
-[Open the app](https://app.floorcery.app) · [Website](https://floorcery.app) · [Features](#features) · [Quick start](#quick-start) · [AI agents](#connect-an-ai-agent-mcp) · [Docs](#documentation)
+- **Centaline (中原地產) floor plan import mode** — _File → Trace a floor plan_ now has a
+  **Plan style** option. _Centaline colour plan (grey walls)_ ignores red dimension lines,
+  yellow room fills and watermarks, detects only grey wall bands, and merges paired wall
+  faces into wall centre lines. _General black-and-white plan_ keeps the original detector.
+- **Custom furniture workshop (自訂傢俬)** — the hammer button in the top bar opens a builder
+  with 12 parametric templates (wardrobe, TV stand, bookshelf, storage cabinet, shoe cabinet,
+  console table, desk, dining table, bed, sofa, base cabinet, counter). Set exact width, depth,
+  height, colour and options (drawers, countertop, upper cabinets, sink/hob, handles), preview
+  in 3D, save to **My furniture**, then place it on the plan and move it freely. Saved pieces
+  appear in the normal furniture library and can be exported/imported as a JSON list.
+- **Traditional Chinese first** — browsers set to `zh-HK`, `zh-TW`, `zh-MO` or `zh-Hant` start in
+  Traditional Chinese; all new controls are translated into all 20 interface languages.
+- **iPad / GitHub Pages** — PWA manifest, icons and an offline service worker are included.
+  `.github/workflows/deploy-pages.yml` builds and deploys the static site to GitHub Pages on
+  every push to `main`.
+- **Simplified static build** — the developer-only "Connect agents" button is hidden in
+  production builds; there are no cloud, account or AI features.
 
-![A one-bedroom flat in Floorcery: a sofa dragged on the 2D plan moves in the 3D model beside it, sunlight crosses the rooms from morning to evening, then a walk through the flat opens the balcony door](docs/assets/floorcery-demo.gif)
+## Your private starter plan
 
-Draw your home to scale, furnish it with real products, walk through it in 3D, and turn it into a measured renovation that contractors can quote on the same basis. Keep the measurements, manuals and connections you will need years later. Draw, furnish and plan your renovation for free, with projects saved in your browser by default.
+The digitised plan of your own flat (`my-home.json`) is **kept outside this public repository**
+so that your home layout is not published. It is generated from the Centaline floor plan
+`design.png` in the parent folder:
 
-## Why Floorcery
+- Dimensions are taken from the printed millimetre chains on the drawing (overall
+  `9250 × 7050 mm` interior footprint plus balcony, U.P. and A/C platform).
+- Rooms: Master bedroom (`主人房 MBR`), bedroom 2 (`睡房 2 BR2`), bedroom 3 (`睡房 3 BR3`),
+  living/dining (`客飯廳 LIV. & DIN.`), open kitchen (`開放式廚房 OPEN KIT.`), hallway (`走廊`),
+  bathroom (`浴室 BATH.`), master bathroom (`主人浴室 M.BATH`), balcony (`露台 BAL.`),
+  utility platform (`工作平台 U.P.`, uncounted) and A/C platform (`冷氣平台`, uncounted).
+- Doors, windows, sliding balcony door and railings are placed with wall thicknesses 75–250 mm.
+- Site is set to Hong Kong with a `45°` north angle so the main balcony/window façade faces
+  south-east (向東南/南). Sunrise, sunset and sunlight patches follow this setting. Adjust it in
+  Settings → Project if your unit's true orientation differs.
+- Ceiling height defaults to `2800 mm`; change it in Settings → Project → Heights.
+- Walls are modelled as they appear on the plan. Do not demolish or move structural walls; keep
+  the plan as a record of the existing condition and furnish it instead.
 
-- **Measures, not just draws.** Every room and every wall face has its length, facing, doors and windows and net area. Paint litres, tiles, skirting, flooring packs and demolition come from the same numbers.
-- **One plan from idea to handover.** Existing and proposed phases, a work plan, a contractor package and a line-by-line quote comparison, without spreadsheets.
-- **Real sizes.** More than 750 IKEA, Samsung, MUJI, Article and Herman Miller products by article number, 240 planning sizes and real laminate and vinyl collections with pack counts.
-- **Built for AI agents.** A local MCP server, readable object IDs such as `sofa-otter` and validated, undoable edits or proposals you approve. Use any agent or model; the editor contains none.
-- **Yours to keep.** MIT licensed, local-first, exports to JSON or a ZIP home archive, and builds to static files you can host anywhere.
+### Import it on any device
 
-Comparing tools? See [six floor planners compared](https://floorcery.app/compare/).
+1. Open the app (local dev URL or your GitHub Pages URL).
+2. Open **File** (檔案) → **Import plan** (匯入圖則) and choose `my-home.json`
+   (on iPad, save it in iCloud Drive / Files first).
+3. The plan opens as a new local project, saved in that browser's storage (IndexedDB).
 
-## Features
+Projects are stored per device. To continue on another device, use **File → Export project
+JSON** and import the exported file there. Export a backup from time to time: browser storage
+can be cleared by the system.
 
-**Draw**
+## Deploy to GitHub Pages
 
-- Walls, balcony railings, doors, sliding doors and windows in millimetres with live dimension chains, snapping and alignment. A door can have its own height and a glass pane.
-- Rooms with net areas in m² or ft² that follow the walls you draw on a blank plan, a net total with and without balconies, plus a ceiling height for the plan and a height for any single wall.
-- Several storeys in one project, with straight, L-shaped, U-shaped and spiral staircases that link levels and open the floor above.
-- Import a photo, scan or PDF using **File → Trace a floor plan**. Set the scale from one known distance, review straight wall detections, and add editable walls in one undoable step. You can also trace by hand.
-- Start with a furnished template in **New plan**. Try the **1960s flat** with its walk-through living room or the **Polish M4** with two bedrooms and a separate kitchen. Both are illustrative layouts. Check the dimensions against your own flat.
-- Edit a floor outline directly after removing a wall or changing a room. Measure an irregular area by marking its corners on the plan.
-- Several plans per browser, named design versions and a comparison between them.
+1. Create a new **public** repository on GitHub (for example `home-designer`) and push this
+   repository to it (`main` branch).
+2. In the repository open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Push to `main` (or run the _Deploy to GitHub Pages_ workflow manually). The workflow runs
+   `npm ci`, `npm test`, builds with `BASE_PATH=/<repository-name>/` and publishes `dist/`.
+4. Your app is available at `https://<your-account>.github.io/<repository-name>/`.
+5. On the iPad: open that URL in Safari → **Share → Add to Home Screen**. After the first load
+   the service worker caches the app shell so it opens offline.
 
-**Furnish**
+Never commit `design.png` or `my-home.json` to a public repository. The workflow only deploys
+the application.
 
-- About 1,190 objects: generic pieces, planning sizes, CC0 textured models and branded products with published dimensions. Search by name or article number, filter by room or brand, or find what **fits within** a gap.
-- Flooring products from Quick-Step, EGGER, Arbiton, Pergo and COREtec, laid in a pattern and direction you choose, with waste and whole packs in the estimate.
-- Wall and ceiling paint colours, custom GLB models and an optional **Furnished** plan style.
+## Local development
 
-**See**
-
-- A lit 3D model you can orbit or walk through, opening doors and turning lights on and off as you go, alone or side by side with the plan.
-- The current level, the levels below it, or the whole house in 3D. Walk up a linked staircase.
-- A sunlight study for any city and date, in 3D and on the 2D plan.
-- Eye-level photo render input: `prepare_render` frames any room as an interior photographer would, or from a camera you place yourself, and returns a clean reference image with a brief of the finishes and furniture in view, ready for your own image model. The hosted app turns it into a realistic picture.
-- In the hosted app, share a saved cloud revision as a revocable 2D and 3D walkthrough. Recipients can switch floors and walk through the plan from a link without an account.
-
-**Check and renovate**
-
-- Suggestions for overlaps, blocked door swings and doorways, beds reachable from one side, narrow walkways, kitchen layout, toilet clearance, windowless bathrooms and missing sockets, with one-click fixes you can undo.
-- Check whether appliance doors, drawers and inward-opening windows have room to open.
-- Default heights for sockets and switches, and optional checks against published wiring and accessibility guidance.
-- Room facts: every wall face with its facing, neighbour, length, openings and net area, highlighted on the plan.
-- Existing and proposed phases with demolition and new work drawings.
-- Quantities for paint, wall tiles, skirting, demolition and new partitions, with priced estimates.
-- A work plan with trade order, rough durations, dates and rooms out of use.
-- Print to scale from 1:20 to 1:1000 on A4, A3, A2, Letter or Tabloid, or save as PDF or SVG.
-- A contractor package: drawings, a bill of quantities, schedules and the work plan in one ZIP, without your prices or address. Compare the quotes that come back line by line.
-- Electrical and plumbing points at mounting heights, on their own plan, linked to circuits, water branches and heating zones.
-
-**Remember**
-
-- A home record: notes, measurements, manuals, warranties, paint codes and photos attached to objects, rooms and walls. Pin dated pre-drywall photos to a wall face with their source and an optional measured reference.
-- Replacement fit checks for appliances against measured openings. Open the editor with `?fit=example` to try it.
-- A home archive with the plan, notes and files in one ZIP.
-
-**Work your way**
-
-- 20 interface languages with right-to-left layouts, on desktop, tablet and phone.
-- Readable IDs you can copy from the properties panel and mention as `@sofa-otter` or `@kitchen/s1`.
-- Project JSON import and export, local saves and recovery backups.
-
-<p>
-  <img src="docs/assets/floorcery-2d.png" width="49%" alt="The kitchen selected in the plan, with each of its four wall faces listed by facing, length and net area">
-  <img src="docs/assets/floorcery-3d.png" width="49%" alt="The two-storey townhouse in 3D with both storeys shown">
-</p>
-
-## Quick start
-
-Requires Node 22.18 or newer, which runs TypeScript files directly. `.nvmrc` selects Node 24.
+Requires Node 22.18 or newer (`.nvmrc` selects Node 24).
 
 ```sh
-git clone https://github.com/kafk3d/floorcery.git
-cd floorcery
-nvm install
 npm ci
-npm run dev
+npm run dev      # local development server
+npm test         # source, types, unit tests and translation checks
+npm run build    # static build in dist/
+npm run test:e2e # Playwright browser tests
 ```
 
-Open the local URL printed by Vite. To build for production, run `npm run build` and serve `dist/` from any static web server. See [self-hosting](docs/SELF_HOSTING.md).
-
-## Connect an AI agent (MCP)
-
-**The editor on your machine.** Floorcery ships a local stdio MCP server, so Claude Code, Codex, Cursor or a client running a local model can work on the plans open in your browser. The browser stays in charge of the project, history and saving.
-
-1. Run `npm run dev` and choose **Connect agents** to enable access for one tab.
-2. For Codex, run `npm run mcp:setup`. For other clients, register `mcp/server.mjs` by its absolute path.
-3. Ask about the plan. The agent reads rooms, wall faces, suggestions, the estimate and the work plan, searches the catalog and flooring, and edits or queues proposals for you to approve. Every change is one undo step. Ask it to show a room, and `prepare_render` gives it an eye-level reference image and a brief for its image model.
-
-**Hosted cloud projects.** A free Floorcery account adds cloud saves, the built-in assistant with a daily allowance, walkthrough links, and connections to remote AI clients. Search for **Floorcery** in Claude’s Connectors Directory, or add `https://app.floorcery.app/mcp` to ChatGPT, Cursor, VS Code or Gemini CLI, and choose which cloud projects the client may read or edit. [Setup by client](https://floorcery.app/agents/)
-
-**Claude Code plugin.** Adds the hosted connector and a floor-planning skill:
-
-```text
-/plugin install floorcery --marketplace kafk3d/floorcery
-```
-
-The open-source editor contains no model code or API keys. See [MCP setup and tools](docs/MCP.md) and the [agent guide](docs/AGENT_GUIDE.md).
-
-## Development
+To preview a GitHub Pages style sub-path build locally:
 
 ```sh
-npm run format        # format with Oxfmt, including Tailwind class order
-npm test              # source and type checks, unit tests and translation checks
-npm run build
-npx playwright install chromium
-npm run test:e2e      # browser and MCP tests, for UI, persistence or MCP changes
-npm run benchmark:walk # frame times of the 3D walk on this machine
+BASE_PATH=/home-designer/ npm run build
+npm run preview
 ```
 
-CI runs `npm run format:check`, `npm test`, `npm run build` and `npm run test:e2e`. With a dev server on port 5276, `node scripts/refresh-previews.ts` regenerates the screenshots in this README.
+## Credits and licence
 
-## Documentation
-
-- [Architecture](docs/ARCHITECTURE.md): editing boundary, agent bridge, room facts, readable IDs, suggestions, phases and work plan
-- [MCP](docs/MCP.md): tools, coordinates, batches, revisions, levels and proposals
-- [Agent guide](docs/AGENT_GUIDE.md): the recommended agent workflow
-- [AI and agents](docs/AI.md): bring your own model and the host contract
-- [Catalog and quotes](docs/CATALOG.md): library, asset rights, quantities and prices
-- [Product references](docs/PRODUCT_REFERENCES.md): manufacturer article data
-- [Roadmap](docs/ROADMAP.md)
-- [Self-hosting](docs/SELF_HOSTING.md)
-- [Accessibility](ACCESSIBILITY.md): what works by keyboard and as text, known limitations and how to report a barrier
-- [Security policy](SECURITY.md): report vulnerabilities privately
-
-## Contributing
-
-Contributions are welcome. [Report a bug](https://github.com/kafk3d/floorcery/issues/new?template=bug_report.yml), [suggest a feature](https://github.com/kafk3d/floorcery/issues/new?template=feature_request.yml) or read [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) for conventions: English source, no source comments, inline Tailwind utilities, and compatibility with existing project files and saved designs. Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
-
-## License
-
-[MIT](LICENSE). Floorcery is a fork of [wy51ai/floorplan-3d](https://github.com/wy51ai/floorplan-3d). The original MIT license and copyright notice are preserved. Third-party assets retain their own licenses; see [asset credits](public/catalog/ATTRIBUTION.md). Product names and marks belong to their owners, and Floorcery is not affiliated with them.
+Forked from [kafk3d/floorcery](https://github.com/kafk3d/floorcery), itself a fork of
+[wy51ai/floorplan-3d](https://github.com/wy51ai/floorplan-3d). MIT licensed; the original
+licence and copyright notice are preserved in [LICENSE](LICENSE). Third-party assets keep
+their own licences (see `public/catalog/ATTRIBUTION.md`). Product names and marks belong to
+their owners.

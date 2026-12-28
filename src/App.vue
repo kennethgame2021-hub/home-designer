@@ -25,6 +25,7 @@
     <GuidedHelp v-if="!viewProject" />
     <DesignStudio v-if="!viewProject" />
     <UnderlayManager v-if="!viewProject" />
+    <CustomFurnitureDialog v-if="!viewProject" />
     <EditorTooltips />
     <PrintPreview v-if="!viewProject" />
     <InsightsPanel v-if="!viewProject" />
@@ -42,6 +43,7 @@ import GuidedHelp from './components/GuidedHelp.vue';
 import DesignStudio from './components/DesignStudio.vue';
 import FloorPlannerView from './views/FloorPlannerView.vue';
 import UnderlayManager from './components/UnderlayManager.vue';
+import CustomFurnitureDialog from './components/CustomFurnitureDialog.vue';
 import EditorTooltips from './components/EditorTooltips.vue';
 import PrintPreview from './components/PrintPreview.vue';
 import InsightsPanel from './components/InsightsPanel.vue';

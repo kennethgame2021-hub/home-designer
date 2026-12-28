@@ -24,18 +24,31 @@ async function loadLocale(locale: string): Promise<void> {
 }
 
 const available = new Set<string>(locales.map((item) => item.code));
+function browserLocale(): string {
+  const languages =
+    typeof navigator !== 'undefined'
+      ? navigator.languages?.length
+        ? navigator.languages
+        : [navigator.language]
+      : [];
+  for (const item of languages) {
+    const tag = String(item || '').toLowerCase();
+    if (!tag) continue;
+    if (/^zh-(tw|hk|mo|hant)/.test(tag) || tag === 'yue') return 'zh-TW';
+    if (tag.startsWith('zh')) return 'zh';
+    const base = tag.split('-')[0];
+    if (available.has(base)) return base;
+  }
+  return 'en';
+}
 function readInitialLocale(): string {
   try {
     const previous =
       localStorage.getItem('floorplan:locale') || localStorage.getItem('huxing-lang');
-    return previous === 'zht'
-      ? 'zh-TW'
-      : available.has(previous as string)
-        ? (previous as string)
-        : 'en';
-  } catch {
-    return 'en';
-  }
+    if (previous === 'zht') return 'zh-TW';
+    if (available.has(previous as string)) return previous as string;
+  } catch {}
+  return browserLocale();
 }
 export const localeState = reactive<LocaleState>({ locale: readInitialLocale() });
 export async function setLocale(locale: string): Promise<void> {
@@ -95,8 +108,15 @@ export function translateName(value: string | number | null | undefined): string
 export function missingTranslationKeys(): string[] {
   return [...missing].sort();
 }
+function persistLocale(locale: string): void {
+  try {
+    localStorage.setItem('floorplan:locale', locale);
+    localStorage.setItem('huxing-lang', locale === 'zh-TW' ? 'zht' : locale);
+  } catch {}
+}
 export async function initLocale(): Promise<void> {
   await loadLocale(localeState.locale);
   document.documentElement.lang = localeState.locale;
   document.documentElement.dir = ['ar', 'fa'].includes(localeState.locale) ? 'rtl' : 'ltr';
+  persistLocale(localeState.locale);
 }

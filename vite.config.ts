@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { floorceryAgents } from './mcp/vitePlugin.ts';
 
 export default defineConfig({
+  base: process.env.BASE_PATH || '/',
   plugins: [vue(), tailwindcss(), floorceryAgents()],
   publicDir: 'public',
   optimizeDeps: {

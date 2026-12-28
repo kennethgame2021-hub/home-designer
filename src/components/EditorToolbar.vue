@@ -134,7 +134,17 @@
       >
         {{ $t('ui.notes.title') }}
       </ToolButton>
-      <AgentConnection v-if="!viewState.readOnly" />
+      <ToolButton
+        v-if="!viewState.readOnly"
+        id="customFurniture"
+        icon="hammer"
+        variant="icon"
+        :class="collapse.secondary.hide"
+        @click="openCustomFurniture"
+      >
+        {{ $t('ui.custom.title') }}
+      </ToolButton>
+      <AgentConnection v-if="!viewState.readOnly && showAgents" />
       <ToolButton
         v-if="hostActions.share && !viewState.readOnly"
         id="shareProject"
@@ -359,6 +369,7 @@ import { insightsState } from '../stores/insightsState.ts';
 import { homeRecordState } from '../stores/homeRecordState.ts';
 
 const homeUrl: string = import.meta.env.VITE_FLOORCERY_HOME || 'https://floorcery.app/';
+const showAgents: boolean = import.meta.env.DEV;
 
 type OverflowItem = {
   icon: string;
@@ -385,11 +396,15 @@ const steps = [
   'logo',
 ];
 const press = (id: string) => () => document.getElementById(id)?.click();
+function openCustomFurniture(): void {
+  window.dispatchEvent(new CustomEvent('floorplan:custom-furniture-open'));
+}
 const overflow = computed(
   () =>
     [
       { icon: 'compass', label: 'ui.house.dimensions.blank.layout', run: press('houseSettings') },
       { icon: 'notebook', label: 'ui.notes.title', run: toggleRecord },
+      { icon: 'hammer', label: 'ui.custom.title', run: openCustomFurniture },
       collapsed.value.includes('redo') && { icon: 'redo', label: 'ui.redo', run: press('redo') },
       collapsed.value.includes('agentsMenu') && {
         icon: 'plug',
