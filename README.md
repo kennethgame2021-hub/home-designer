@@ -29,7 +29,7 @@ iPad as an offline-friendly web app from GitHub Pages.
 
 The digitised plan of your own flat is bundled at `src/data/my-home.json` and is the app's
 default project: a fresh browser opens it automatically, and browsers that already hold an
-older starter plan get a one-time "My Home" plan added and selected (starter version `v3`,
+older starter plan get a one-time "My Home" plan added and selected (starter version `v4`,
 which adds the small-bedroom furniture layouts). A copy is also kept at `..\my-home.json`
 in the parent folder. Note that this public repository therefore contains the digitised
 layout and the source `public/design.png` floor plan image. The plan is generated from the
@@ -50,10 +50,10 @@ Centaline floor plan `design.png` in the parent folder:
   the plan as a record of the existing condition and furnish it instead.
 
 The starter now furnishes BR2 and BR3 with the two compact children's-room layouts (see
-`..\small-rooms-design.md` and `..\br2-br3-layout.png`): a loft bed with a guard rail along
-the side wall, a five-step drawer staircase cabinet beside its foot, a desk under the loft
-facing the wall, and a rug and floor cushion by the window. The two bedroom swing doors are
-shown as sliding doors so the entry lane beside the staircase stays clear. The loft bed and
+`..\small-rooms-design.md` and `..\br2-br3-layout.png`): a five-step drawer staircase
+cabinet in the north-west corner leading up to a loft bed along the window wall, with a
+desk and a low wardrobe under the loft, a rug and floor cushion on the open floor in front
+of the door, and the original inward-swinging bedroom doors kept clear. The loft bed and
 staircase cabinet use two dedicated furniture types, `loftbed` and `stairdrawers`, rendered
 in 2D and 3D by `src/furniture/models/kidsRoomFurniture.ts`.
 
