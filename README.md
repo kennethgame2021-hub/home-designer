@@ -28,11 +28,12 @@ iPad as an offline-friendly web app from GitHub Pages.
 ## Your Home starter plan
 
 The digitised plan of your own flat is bundled at `src/data/my-home.json` and is the app's
-default project: a fresh browser opens it automatically, and browsers that already hold the
-old default plan get a one-time "My Home" plan added and selected. A copy is also kept at
-`..\my-home.json` in the parent folder. Note that this public repository therefore contains the
-digitised layout and the source `public/design.png` floor plan image. The plan is generated from
-the Centaline floor plan `design.png` in the parent folder:
+default project: a fresh browser opens it automatically, and browsers that already hold an
+older starter plan get a one-time "My Home" plan added and selected (starter version `v2`,
+which adds the small-bedroom furniture layouts). A copy is also kept at `..\my-home.json`
+in the parent folder. Note that this public repository therefore contains the digitised
+layout and the source `public/design.png` floor plan image. The plan is generated from the
+Centaline floor plan `design.png` in the parent folder:
 
 - Dimensions are taken from the printed millimetre chains on the drawing (overall
   `9250 × 7050 mm` interior footprint plus balcony, U.P. and A/C platform).
@@ -47,6 +48,13 @@ the Centaline floor plan `design.png` in the parent folder:
 - Ceiling height defaults to `2800 mm`; change it in Settings → Project → Heights.
 - Walls are modelled as they appear on the plan. Do not demolish or move structural walls; keep
   the plan as a record of the existing condition and furnish it instead.
+
+The starter now furnishes BR2 and BR3 with the two compact children's-room layouts (see
+`..\small-rooms-design.md` and `..\br2-br3-layout.png`): a loft bed with a guard rail along
+the window wall, a five-step drawer staircase cabinet against the west wall, a desk and low
+wardrobe under the loft, a rug and a floor cushion. The loft bed and staircase cabinet use
+two dedicated furniture types, `loftbed` and `stairdrawers`, rendered in 2D and 3D by
+`src/furniture/models/kidsRoomFurniture.ts`.
 
 ### Import it again on any device
 

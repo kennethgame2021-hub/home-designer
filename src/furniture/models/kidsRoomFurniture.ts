@@ -1,0 +1,197 @@
+import * as THREE from 'three';
+import { heightDefaults } from '../../models/furnitureSpec.ts';
+import { fitFurnitureModel } from './fitModel.ts';
+import type { Furniture } from '../../types/project.ts';
+import type { Pair } from '../../types/project.ts';
+import type { PlanSymbol } from './everydaySymbols.ts';
+
+const kidsRoomTypes = new Set(['loftbed', 'stairdrawers']);
+
+export const isKidsRoomType = (type: string): boolean => kidsRoomTypes.has(type);
+
+const surface = (color: string, roughness: number = 0.65, metalness: number = 0) =>
+  new THREE.MeshStandardMaterial({ color, roughness, metalness });
+
+export function buildKidsRoomFurniture(f: Furniture): THREE.Group | null {
+  if (!isKidsRoomType(f.type)) return null;
+  const g = new THREE.Group(),
+    w = f.w / 1000,
+    d = f.d / 1000,
+    h = (f.h || heightDefaults[f.type] || 800) / 1000;
+  const frame = surface(f.frameColor || '#c8ab8d'),
+    quilt = surface(f.color || '#e8b4b8', 0.95),
+    cloth = surface('#fbf7f0', 0.92),
+    seam = surface('#efe3d2', 0.95),
+    add = (
+      a: number,
+      b: number,
+      c: number,
+      x: number,
+      y: number,
+      z: number,
+      material: THREE.Material,
+    ): THREE.Mesh => {
+      const piece = new THREE.Mesh(new THREE.BoxGeometry(a, b, c), material);
+      piece.position.set(x, y, z);
+      piece.castShadow = piece.receiveShadow = true;
+      g.add(piece);
+      return piece;
+    },
+    ball = (
+      a: number,
+      b: number,
+      c: number,
+      x: number,
+      y: number,
+      z: number,
+      material: THREE.Material,
+    ): THREE.Mesh => {
+      const piece = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), material);
+      piece.scale.set(a, b, c);
+      piece.position.set(x, y, z);
+      piece.castShadow = piece.receiveShadow = true;
+      g.add(piece);
+      return piece;
+    };
+  if (f.type === 'loftbed') {
+    const glow = surface('#fff1d0', 0.5),
+      platform = Math.max(0.9, h - 0.5),
+      deck = 0.05,
+      mattressTop = platform + 0.13,
+      xr = w / 2 - 0.035,
+      xl = -xr,
+      zf = -d / 2 + 0.035,
+      zb = d / 2 - 0.035,
+      gap = Math.min(w * 0.4, 0.55),
+      xg = -w / 2 + gap,
+      quiltWidth = (w - 0.16) * 0.66,
+      railEnd = w / 2 - 0.06,
+      railLen = railEnd - xg,
+      railMid = (xg + railEnd) / 2,
+      slats = Math.max(3, Math.round(railLen / 0.125)),
+      slatBottom = platform + 0.06,
+      slatTop = h - 0.055;
+    glow.emissive = new THREE.Color('#ffd9a0');
+    glow.emissiveIntensity = 0.9;
+    add(0.06, h, 0.06, xl, h / 2, zb, frame);
+    add(0.06, h, 0.06, xr, h / 2, zb, frame);
+    add(0.06, h, 0.06, xr, h / 2, zf, frame);
+    add(0.06, platform, 0.06, xl, platform / 2, zf, frame);
+    add(0.055, h, 0.055, xg, h / 2, zf, frame);
+    add(w, deck, d, 0, platform - deck / 2, 0, frame);
+    add(w, 0.13, 0.03, 0, platform - 0.115, -d / 2 + 0.015, frame);
+    add(0.03, 0.13, d, -w / 2 + 0.015, platform - 0.115, 0, frame);
+    add(0.03, 0.13, d, w / 2 - 0.015, platform - 0.115, 0, frame);
+    add(w - 0.12, 0.13, d - 0.09, 0, platform + 0.065, 0, cloth);
+    add(quiltWidth, 0.06, d - 0.035, -w / 2 + 0.08 + quiltWidth / 2, mattressTop + 0.02, 0, quilt);
+    add(0.13, 0.065, d - 0.03, -w / 2 + 0.08 + quiltWidth - 0.03, mattressTop + 0.022, 0, seam);
+    add(0.2, 0.062, d - 0.025, -w / 2 + 0.2, mattressTop + 0.021, 0, seam);
+    ball(0.26, 0.06, 0.32, w / 2 - 0.38, mattressTop + 0.06, 0.06, cloth);
+    ball(0.15, 0.05, 0.2, w / 2 - 0.62, mattressTop + 0.05, -0.12, quilt);
+    ball(0.085, 0.08, 0.07, -0.09 * w, mattressTop + 0.07, -0.17 * d, seam);
+    add(0.06, h - platform, d - 0.08, w / 2 - 0.03, (platform + h) / 2, 0, frame);
+    add(railLen, 0.055, 0.055, railMid, h - 0.0275, zf, frame);
+    add(railLen, 0.04, 0.04, railMid, platform + 0.1, zf, frame);
+    for (let i = 0; i < slats; i++) {
+      const x = xg + ((i + 0.5) * railLen) / slats;
+      add(0.024, slatTop - slatBottom, 0.024, x, (slatBottom + slatTop) / 2, zf, frame);
+    }
+    add(railLen, 0.018, 0.018, railMid, platform - 0.15, zf + 0.004, glow);
+    add(0.1, 0.026, 0.05, w / 2 - 0.34, h - 0.085, zf + 0.02, glow);
+  } else {
+    const railHeight = 0.85,
+      platform = Math.max(0.6, h - railHeight),
+      face = surface(f.color || '#e2c49a', 0.7),
+      pull = surface('#8a6a46', 0.45, 0.2),
+      steps = 5,
+      rise = platform / (steps + 1),
+      going = d / steps,
+      xr = w / 2 - 0.035;
+    for (let i = 0; i < steps; i++) {
+      const z0 = -d / 2 + i * going,
+        top = (i + 1) * rise;
+      add(w, top, going, 0, top / 2, z0 + going / 2, frame);
+      add(w - 0.04, rise - 0.035, 0.014, 0, top - rise / 2, z0 + 0.009, face);
+      add(Math.min(0.22, w * 0.35), 0.022, 0.016, 0, top - 0.065, z0 + 0.024, pull);
+    }
+    add(0.05, railHeight, 0.05, xr, railHeight / 2, -d / 2 + 0.05, frame);
+    add(0.05, railHeight, 0.05, xr, platform + railHeight / 2, d / 2 - 0.05, frame);
+    const start = new THREE.Vector3(xr, railHeight, -d / 2 + 0.05),
+      end = new THREE.Vector3(xr, platform + railHeight, d / 2 - 0.05),
+      delta = end.clone().sub(start),
+      rail = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, delta.length(), 14), frame);
+    rail.position.copy(start.add(end).multiplyScalar(0.5));
+    rail.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), delta.normalize());
+    rail.castShadow = rail.receiveShadow = true;
+    g.add(rail);
+  }
+  return fitFurnitureModel(g, {
+    w: f.w,
+    d: f.d,
+    h: f.h || heightDefaults[f.type] || 800,
+    elev: f.elev || 0,
+  });
+}
+
+export function kidsRoomPlanSymbol(
+  type: string,
+  w: number,
+  d: number,
+  color: string,
+  handDrawn: boolean = false,
+): PlanSymbol {
+  if (!isKidsRoomType(type)) return null;
+  const ink = handDrawn ? '#665b4e' : '#59665c',
+    paper = handDrawn ? '#fcf9f2' : '#eeefea',
+    line = Math.max(3, Math.min(w, d) * 0.012),
+    rect = (x: number, y: number, a: number, b: number, fill: string): string =>
+      `<rect x="${x * w}" y="${y * d}" width="${a * w}" height="${b * d}" rx="${line}" fill="${fill}" stroke="${ink}" stroke-width="0.9" vector-effect="non-scaling-stroke"/>`,
+    ellipse = (x: number, y: number, a: number, b: number, fill: string): string =>
+      `<ellipse cx="${x * w}" cy="${y * d}" rx="${a * w}" ry="${b * d}" fill="${fill}" stroke="${ink}" stroke-width="0.9" vector-effect="non-scaling-stroke"/>`,
+    path = (points: Pair[]): string =>
+      `<path d="${points.map(([x, y], i) => `${i ? 'L' : 'M'}${x * w} ${y * d}`).join(' ')}" fill="none" stroke="${ink}" stroke-width="0.9" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if (type === 'loftbed') {
+    const guardX = -0.5 + Math.min(0.4, 550 / Math.max(w, 1));
+    let symbol =
+      rect(-0.5, -0.5, 1, 1, '#d6b78f') +
+      rect(-0.465, -0.43, 0.93, 0.88, paper) +
+      rect(-0.465, -0.43, 0.58, 0.88, color) +
+      rect(0.115, -0.43, 0.035, 0.88, paper) +
+      ellipse(0.36, 0, 0.08, 0.25, paper) +
+      rect(guardX, -0.5, 0.5 - guardX, 0.055, ink);
+    for (let i = 0; i < 8; i++) {
+      const x = guardX + ((i + 0.5) * (0.47 - guardX)) / 8;
+      symbol += path([
+        [x, -0.445],
+        [x, -0.3],
+      ]);
+    }
+    return symbol;
+  }
+  let symbol = rect(-0.5, -0.5, 1, 1, color || '#e2c49a');
+  for (let i = 1; i < 5; i++)
+    symbol += path([
+      [-0.5, -0.5 + i / 5],
+      [0.5, -0.5 + i / 5],
+    ]);
+  for (let i = 0; i < 5; i++) {
+    const y = -0.5 + (i + 0.5) / 5;
+    symbol += path([
+      [-0.3, y - 0.04],
+      [-0.08, y - 0.04],
+    ]);
+  }
+  return (
+    symbol +
+    path([
+      [0.13, -0.4],
+      [0.13, 0.4],
+    ]) +
+    path([
+      [0.06, 0.28],
+      [0.13, 0.4],
+      [0.2, 0.28],
+    ]) +
+    `<line x1="${0.44 * w}" y1="${-0.5 * d}" x2="${0.44 * w}" y2="${0.5 * d}" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`
+  );
+}

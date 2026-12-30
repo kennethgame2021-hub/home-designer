@@ -2,6 +2,7 @@ import { everydayPlanSymbol } from './everydaySymbols.ts';
 import { leisurePlanSymbol } from './leisureSymbols.ts';
 import { servicesPlanSymbol } from './servicesSymbols.ts';
 import { stairPlanSymbol } from './stairSymbols.ts';
+import { isKidsRoomType, kidsRoomPlanSymbol } from './kidsRoomFurniture.ts';
 import { catalog } from '../../services/catalogIndex.ts';
 import { expandedTypes } from './expandedTypes.ts';
 import type { Furniture } from '../../types/project.ts';
@@ -14,6 +15,7 @@ export function expandedPlanSymbol(
   handDrawn: boolean = false,
   f: Furniture | null = null,
 ): PlanSymbol {
+  if (isKidsRoomType(type)) return kidsRoomPlanSymbol(type, w, d, color, handDrawn);
   if (!expandedTypes.includes(type)) return null;
   const everyday = everydayPlanSymbol(type, w, d, color, handDrawn);
   if (everyday) return everyday;

@@ -2701,6 +2701,7 @@ function furnitureLabelZone(f: Furniture): Rect | null {
     const top = w < 1350 ? y + 125 + Math.min(270, d * 0.16) : y + 150 + Math.min(300, d * 0.17);
     return [x + 30, top, x + w - 30, w < 1350 ? y + d * 0.46 : y + d * 0.58];
   }
+  if (type === 'loftbed') return [x + 10, y + 30, x + 550, y + 490];
   if (type === 'sofa') {
     const arm = Math.min(180, Math.max(110, w * 0.11)),
       back = Math.min(220, Math.max(140, d * 0.25));

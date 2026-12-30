@@ -243,6 +243,10 @@ export function sameRun(
 }
 export function furnitureVerticalRange(f: CollisionItem): [number, number] {
   const bottom = Number.isFinite(f.elev) ? (f.elev as number) : 0;
+  if (f.type === 'loftbed') {
+    const top = bottom + furnitureHeight(f, heightDefaults.loftbed ?? 1900);
+    return [Math.max(bottom, top - 550), top];
+  }
   const known = Number.isFinite(f.h) || Object.hasOwn(heightDefaults, f.type);
   return [bottom, known ? bottom + furnitureHeight(f) : Infinity];
 }

@@ -22,8 +22,8 @@ type PlanState = {
 };
 
 const ownerKey = 'floorcery:legacy-plan:v1';
-const starterTemplate = 'starter:my-home';
-const starterFlagKey = 'floorcery:starter-my-home:v1';
+const starterTemplate = 'starter:my-home:v2';
+const starterFlagKey = 'floorcery:starter-my-home:v2';
 
 export const planState: PlanState = reactive<PlanState>({
   enabled: false,

@@ -2,6 +2,7 @@ import { buildEverydayFurniture } from './everydayFurniture.ts';
 import { buildLeisureFurniture } from './leisureFurniture.ts';
 import { buildServicesFurniture } from './servicesFurniture.ts';
 import { buildStairFurniture } from './stairFurniture.ts';
+import { buildKidsRoomFurniture, isKidsRoomType } from './kidsRoomFurniture.ts';
 import * as THREE from 'three';
 import { expandedTypes } from './expandedTypes.ts';
 import { fitFurnitureModel } from './fitModel.ts';
@@ -9,6 +10,7 @@ import type { Furniture } from '../../types/project.ts';
 import type { FurnitureModelResult } from './everydayFurniture.ts';
 export { expandedTypes } from './expandedTypes.ts';
 export function buildExpandedFurniture(f: Furniture): FurnitureModelResult {
+  if (isKidsRoomType(f.type)) return buildKidsRoomFurniture(f);
   if (!expandedTypes.includes(f.type)) return null;
   const everyday = buildEverydayFurniture(f);
   if (everyday) return everyday;
