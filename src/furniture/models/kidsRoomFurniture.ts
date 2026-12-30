@@ -62,13 +62,12 @@ export function buildKidsRoomFurniture(f: Furniture): THREE.Group | null {
       xl = -xr,
       zf = -d / 2 + 0.035,
       zb = d / 2 - 0.035,
-      gap = Math.min(w * 0.4, 0.55),
-      xg = -w / 2 + gap,
+      halfGap = Math.min(0.35, w - 0.8) / 2,
+      gapStart = -halfGap,
+      gapEnd = halfGap,
       quiltWidth = (w - 0.16) * 0.66,
+      railStart = -w / 2 + 0.06,
       railEnd = w / 2 - 0.06,
-      railLen = railEnd - xg,
-      railMid = (xg + railEnd) / 2,
-      slats = Math.max(3, Math.round(railLen / 0.125)),
       slatBottom = platform + 0.06,
       slatTop = h - 0.055;
     glow.emissive = new THREE.Color('#ffd9a0');
@@ -76,8 +75,9 @@ export function buildKidsRoomFurniture(f: Furniture): THREE.Group | null {
     add(0.06, h, 0.06, xl, h / 2, zb, frame);
     add(0.06, h, 0.06, xr, h / 2, zb, frame);
     add(0.06, h, 0.06, xr, h / 2, zf, frame);
-    add(0.06, platform, 0.06, xl, platform / 2, zf, frame);
-    add(0.055, h, 0.055, xg, h / 2, zf, frame);
+    add(0.06, h, 0.06, xl, h / 2, zf, frame);
+    for (const x of [gapStart, gapEnd])
+      add(0.055, h - platform + deck, 0.055, x, (h + platform - deck) / 2, zf, frame);
     add(w, deck, d, 0, platform - deck / 2, 0, frame);
     add(w, 0.13, 0.03, 0, platform - 0.115, -d / 2 + 0.015, frame);
     add(0.03, 0.13, d, -w / 2 + 0.015, platform - 0.115, 0, frame);
@@ -90,34 +90,54 @@ export function buildKidsRoomFurniture(f: Furniture): THREE.Group | null {
     ball(0.15, 0.05, 0.2, w / 2 - 0.62, mattressTop + 0.05, -0.12, quilt);
     ball(0.085, 0.08, 0.07, -0.09 * w, mattressTop + 0.07, -0.17 * d, seam);
     add(0.06, h - platform, d - 0.08, w / 2 - 0.03, (platform + h) / 2, 0, frame);
-    add(railLen, 0.055, 0.055, railMid, h - 0.0275, zf, frame);
-    add(railLen, 0.04, 0.04, railMid, platform + 0.1, zf, frame);
-    for (let i = 0; i < slats; i++) {
-      const x = xg + ((i + 0.5) * railLen) / slats;
-      add(0.024, slatTop - slatBottom, 0.024, x, (slatBottom + slatTop) / 2, zf, frame);
+    for (const [a, b] of [
+      [railStart, gapStart],
+      [gapEnd, railEnd],
+    ] as [number, number][]) {
+      const len = b - a;
+      if (len < 0.06) continue;
+      const mid = (a + b) / 2,
+        count = Math.max(1, Math.round(len / 0.125));
+      add(len, 0.055, 0.055, mid, h - 0.0275, zf, frame);
+      add(len, 0.04, 0.04, mid, platform + 0.1, zf, frame);
+      for (let i = 0; i < count; i++) {
+        const x = a + ((i + 0.5) * len) / count;
+        add(0.024, slatTop - slatBottom, 0.024, x, (slatBottom + slatTop) / 2, zf, frame);
+      }
     }
-    add(railLen, 0.018, 0.018, railMid, platform - 0.15, zf + 0.004, glow);
+    add(
+      railEnd - railStart,
+      0.018,
+      0.018,
+      (railStart + railEnd) / 2,
+      platform - 0.15,
+      zf + 0.004,
+      glow,
+    );
     add(0.1, 0.026, 0.05, w / 2 - 0.34, h - 0.085, zf + 0.02, glow);
   } else {
-    const railHeight = 0.85,
-      platform = Math.max(0.6, h - railHeight),
+    const railRise = 0.45,
+      railBase = 0.8,
+      platform = Math.max(0.6, h - railRise),
       face = surface(f.color || '#e2c49a', 0.7),
       pull = surface('#8a6a46', 0.45, 0.2),
       steps = 5,
+      topLanding = Math.min(0.36, d * 0.35),
+      going = (d - topLanding) / (steps - 1),
       rise = platform / (steps + 1),
-      going = d / steps,
       xr = w / 2 - 0.035;
     for (let i = 0; i < steps; i++) {
       const z0 = -d / 2 + i * going,
+        depth = i === steps - 1 ? topLanding : going,
         top = (i + 1) * rise;
-      add(w, top, going, 0, top / 2, z0 + going / 2, frame);
+      add(w, top, depth, 0, top / 2, z0 + depth / 2, frame);
       add(w - 0.04, rise - 0.035, 0.014, 0, top - rise / 2, z0 + 0.009, face);
       add(Math.min(0.22, w * 0.35), 0.022, 0.016, 0, top - 0.065, z0 + 0.024, pull);
     }
-    add(0.05, railHeight, 0.05, xr, railHeight / 2, -d / 2 + 0.05, frame);
-    add(0.05, railHeight, 0.05, xr, platform + railHeight / 2, d / 2 - 0.05, frame);
-    const start = new THREE.Vector3(xr, railHeight, -d / 2 + 0.05),
-      end = new THREE.Vector3(xr, platform + railHeight, d / 2 - 0.05),
+    add(0.05, railBase, 0.05, xr, railBase / 2, -d / 2 + 0.05, frame);
+    add(0.05, railRise, 0.05, xr, platform + railRise / 2, d / 2 - 0.05, frame);
+    const start = new THREE.Vector3(xr, railBase, -d / 2 + 0.05),
+      end = new THREE.Vector3(xr, platform + railRise, d / 2 - 0.05),
       delta = end.clone().sub(start),
       rail = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, delta.length(), 14), frame);
     rail.position.copy(start.add(end).multiplyScalar(0.5));
@@ -151,34 +171,45 @@ export function kidsRoomPlanSymbol(
     path = (points: Pair[]): string =>
       `<path d="${points.map(([x, y], i) => `${i ? 'L' : 'M'}${x * w} ${y * d}`).join(' ')}" fill="none" stroke="${ink}" stroke-width="0.9" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>`;
   if (type === 'loftbed') {
-    const guardX = -0.5 + Math.min(0.4, 550 / Math.max(w, 1));
+    const halfGap = Math.min(0.35, w / 1000 - 0.8) / 2 / Math.max(w / 1000, 0.1);
     let symbol =
       rect(-0.5, -0.5, 1, 1, '#d6b78f') +
       rect(-0.465, -0.43, 0.93, 0.88, paper) +
       rect(-0.465, -0.43, 0.58, 0.88, color) +
       rect(0.115, -0.43, 0.035, 0.88, paper) +
       ellipse(0.36, 0, 0.08, 0.25, paper) +
-      rect(guardX, -0.5, 0.5 - guardX, 0.055, ink);
-    for (let i = 0; i < 8; i++) {
-      const x = guardX + ((i + 0.5) * (0.47 - guardX)) / 8;
-      symbol += path([
-        [x, -0.445],
-        [x, -0.3],
-      ]);
+      rect(-0.5, -0.5, 0.5 - halfGap, 0.055, ink) +
+      rect(halfGap, -0.5, 0.5 - halfGap, 0.055, ink);
+    for (const [a, b] of [
+      [-0.47, -halfGap],
+      [halfGap, 0.47],
+    ] as [number, number][]) {
+      for (let i = 0; i < 5; i++) {
+        const x = a + ((i + 0.5) * (b - a)) / 5;
+        symbol += path([
+          [x, -0.445],
+          [x, -0.3],
+        ]);
+      }
     }
     return symbol;
   }
+  const steps = 5,
+    topFrac = Math.min(0.36, (d / 1000) * 0.35) / Math.max(d / 1000, 0.1),
+    goingFrac = (1 - topFrac) / (steps - 1);
   let symbol = rect(-0.5, -0.5, 1, 1, color || '#e2c49a');
-  for (let i = 1; i < 5; i++)
+  for (let i = 1; i < steps; i++)
     symbol += path([
-      [-0.5, -0.5 + i / 5],
-      [0.5, -0.5 + i / 5],
+      [-0.5, -0.5 + i * goingFrac],
+      [0.5, -0.5 + i * goingFrac],
     ]);
-  for (let i = 0; i < 5; i++) {
-    const y = -0.5 + (i + 0.5) / 5;
+  for (let i = 0; i < steps; i++) {
+    const start = -0.5 + i * goingFrac,
+      depth = i === steps - 1 ? topFrac : goingFrac,
+      py = start + depth * 0.35;
     symbol += path([
-      [-0.3, y - 0.04],
-      [-0.08, y - 0.04],
+      [-0.3, py],
+      [-0.08, py],
     ]);
   }
   return (

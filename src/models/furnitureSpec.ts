@@ -63,7 +63,7 @@ export const heightDefaults: Record<string, number> = {
   clothesrack: 1700,
   ivytrellis: 1100,
   loftbed: 1900,
-  stairdrawers: 2250,
+  stairdrawers: 1850,
 
   grandpiano: 1020,
   digitalpiano: 780,
@@ -146,7 +146,7 @@ const minimumHeights: Record<string, number> = {
   fridge: 1200,
   ovencol: 2000,
   loftbed: 1500,
-  stairdrawers: 1500,
+  stairdrawers: 1400,
 };
 const propertyLabel = (name: string): string =>
   `ui.property.${name.replace(/[A-Z]/g, (letter) => '.' + letter.toLowerCase())}`;

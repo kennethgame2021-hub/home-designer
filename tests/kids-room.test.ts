@@ -44,10 +44,10 @@ test('stair drawer cabinet model fits its footprint and handrail height', () => 
   const model = buildKidsRoomFurniture(stair);
   assert.ok(model);
   const size = boundsOf(model);
-  close(size.x, 0.7);
-  close(size.y, 2.25);
+  close(size.x, 0.5);
+  close(size.y, 1.85);
   close(size.z, 1.15);
-  assert.equal(furnitureHeight(stair), 2250);
+  assert.equal(furnitureHeight(stair), 1850);
   assert.ok(furniturePropertyFields(stair).some((field) => field.key === 'h'));
   assert.ok(kidsRoomPlanSymbol('stairdrawers', stair.w, stair.d, stair.color || '#e2c49a'));
 });
@@ -73,7 +73,6 @@ test('default plan furnishes BR2 and BR3 inside their clear room footprints', ()
       'ottoman',
       'rug',
       'stairdrawers',
-      'wardrobe',
     ]);
     for (const entry of items) {
       const quarterTurn = Math.abs(entry.rot || 0) % 180 === 90;
@@ -84,9 +83,7 @@ test('default plan furnishes BR2 and BR3 inside their clear room footprints', ()
     }
     const loft = items.find((entry) => entry.type === 'loftbed');
     assert.ok(loft);
-    for (const other of items.filter((entry) =>
-      ['chair', 'desk', 'wardrobe'].includes(entry.type),
-    )) {
+    for (const other of items.filter((entry) => ['chair', 'desk'].includes(entry.type))) {
       assert.ok(!furnitureSharesHeight(loft, other), `${other.id} fits under the loft`);
     }
   }
